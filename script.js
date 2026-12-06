@@ -1,6 +1,37 @@
 document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // --- 0. Theme toggle ---
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const leetcodeCard = document.getElementById("leetcode-card");
+
+  function applyTheme(theme, save) {
+    root.setAttribute("data-theme", theme);
+    if (save) {
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+    }
+    const next = theme === "dark" ? "light" : "dark";
+    themeBtn.querySelector("i").className = theme === "dark" ? "fas fa-sun" : "fas fa-moon";
+    themeBtn.setAttribute("aria-label", `Switch to ${next} theme`);
+    if (leetcodeCard) {
+      leetcodeCard.src = leetcodeCard.src.replace(/theme=(dark|light)/, `theme=${theme}`);
+    }
+    document.dispatchEvent(new CustomEvent("themechange"));
+  }
+
+  applyTheme(root.getAttribute("data-theme") || "dark", false);
+  themeBtn.addEventListener("click", () => {
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+  });
+  // Follow the device setting live, unless the visitor picked a theme
+  const lightQuery = window.matchMedia("(prefers-color-scheme: light)");
+  lightQuery.addEventListener?.("change", (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (err) {}
+    if (!saved) applyTheme(e.matches ? "light" : "dark", false);
+  });
+
   // --- 1. Typing Animation ---
   const textArray = ["Backend Developer.", "Software Engineer.", "Problem Solver."];
   const typingElement = document.getElementById("typing-text");
@@ -99,7 +130,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const GAP = 44;                 // grid spacing (px)
     const TRAIL = 70;               // trail length (frames)
-    const COLORS = ["179,136,255", "179,136,255", "209,179,255", "139,146,178"];
+    let COLORS = [];
+    let ACCENT = "";
+    let DOT_ALPHA = 0.07;
+    function readTheme() {
+      const cs = getComputedStyle(document.documentElement);
+      const v = (name) => cs.getPropertyValue(name).trim().replace(/\s+/g, "");
+      ACCENT = v("--accent-rgb");
+      COLORS = [ACCENT, ACCENT, v("--accent-2-rgb"), v("--muted-rgb")];
+      DOT_ALPHA = parseFloat(v("--dot-alpha")) || 0.07;
+      packets.forEach((p) => { p.color = COLORS[Math.floor(Math.random() * COLORS.length)]; });
+    }
     const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
     let w = 0, h = 0, cols = 0, rows = 0, dpr = 1;
@@ -144,10 +185,10 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let r = 0; r < rows; r++) {
           const x = c * GAP, y = r * GAP;
           const key = c + "," + r;
-          let a = 0.07 + (glow.get(key) || 0) * 0.8;
+          let a = DOT_ALPHA + (glow.get(key) || 0) * 0.8;
           const md = Math.hypot(mouse.x - x, mouse.y - y);
           if (md < 140) a += (1 - md / 140) * 0.35;
-          ctx.fillStyle = `rgba(179,136,255,${Math.min(a, 1)})`;
+          ctx.fillStyle = `rgba(${ACCENT},${Math.min(a, 1)})`;
           ctx.fillRect(x - 1, y - 1, 2, 2);
         }
       }
@@ -227,6 +268,11 @@ document.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(step);
     }
 
+    readTheme();
+    document.addEventListener("themechange", () => {
+      readTheme();
+      if (reduceMotion) drawStatic();
+    });
     window.addEventListener("resize", resize);
 
     if (reduceMotion) {

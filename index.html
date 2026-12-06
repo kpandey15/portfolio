@@ -15,7 +15,17 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+        // Set the theme before first paint: saved choice, else the device setting.
+        (function () {
+            var root = document.documentElement;
+            root.classList.add("js");
+            var saved = null;
+            try { saved = localStorage.getItem("theme"); } catch (e) {}
+            var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+            root.setAttribute("data-theme", saved || (prefersLight ? "light" : "dark"));
+        })();
+    </script>
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,9 +52,6 @@
 <header>
     <nav aria-label="Main">
         <a href="#home" class="logo">&lt; Kohina /&gt;</a>
-        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-            <i class="fas fa-bars"></i>
-        </button>
         <ul class="nav-links" id="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#experience">Experience</a></li>
@@ -53,6 +60,14 @@
             <li><a href="#contact">Contact</a></li>
             <li><a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" class="nav-resume">Resume</a></li>
         </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </nav>
 </header>
 
@@ -227,7 +242,7 @@
     <div class="box-panel activity-panel">
         <h3 class="activity-title"><span class="highlight">&lt;/&gt;</span> LeetCode Activity</h3>
         <div class="activity-body">
-            <img src="https://leetcard.jacoblin.cool/pandeykohina?theme=dark&amp;font=Poppins&amp;ext=heatmap" alt="LeetCode stats and submission heatmap for pandeykohina" loading="lazy">
+            <img id="leetcode-card" src="https://leetcard.jacoblin.cool/pandeykohina?theme=dark&amp;font=Poppins&amp;ext=heatmap" alt="LeetCode stats and submission heatmap for pandeykohina" loading="lazy">
         </div>
     </div>
 
