@@ -1,0 +1,6 @@
+# OS files
+.DS_Store
+
+# Editor / IDE settings
+.idea/
+.vscode/
