@@ -30,7 +30,7 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- GitHub Calendar (pinned version) -->
@@ -39,11 +39,15 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Scripts (pinned, deferred so they don't block the first paint) -->
+    <!-- Scripts (deferred so they don't block the first paint) -->
     <script defer src="https://unpkg.com/github-calendar@2.3.4/dist/github-calendar.min.js"></script>
+    <script defer src="globe.js"></script>
     <script defer src="script.js"></script>
 </head>
 <body>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
 
 <!-- Animated "data pipeline" background -->
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -55,12 +59,14 @@
         <ul class="nav-links" id="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" class="nav-resume">Resume</a></li>
         </ul>
         <div class="nav-actions">
+            <button class="cmdk-trigger" id="cmdk-open" aria-label="Open command menu" title="Command menu">
+                <i class="fas fa-magnifying-glass"></i><kbd class="cmdk-key">⌘K</kbd>
+            </button>
             <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
                 <i class="fas fa-sun"></i>
             </button>
@@ -72,53 +78,126 @@
 </header>
 
 <main>
-<!-- Hero Section -->
+<!-- Hero -->
 <section id="home" class="hero">
-    <div class="hero-content">
-        <h1>Hello, I am <span class="highlight">Kohina Pandey</span></h1>
-        <p class="hero-role" aria-label="Backend Developer, Software Engineer, Problem Solver">
-            I'm a <span id="typing-text" aria-hidden="true"></span><span class="cursor" aria-hidden="true">|</span>
-        </p>
-        <p class="hero-tagline">Backend engineer at <strong>Visa</strong> building real-time Kafka streaming services, ETL workflows and GenAI tooling.</p>
-        <div class="hero-actions">
-            <a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary">
-                <i class="fas fa-file-lines"></i> View Resume
-            </a>
-            <a href="#contact" class="btn">Get in Touch</a>
+    <div class="hero-grid">
+        <div class="hero-content">
+            <span class="status-pill"><span class="pulse-dot"></span> Currently building at Visa</span>
+            <h1>Hello, I am <span class="name-gradient">Kohina Pandey</span></h1>
+            <p class="hero-role" aria-label="Backend Developer, Software Engineer, Problem Solver">
+                I'm a <span id="typing-text" aria-hidden="true"></span><span class="cursor" aria-hidden="true">|</span>
+            </p>
+            <p class="hero-tagline">Backend engineer at <strong>Visa</strong> building real-time Kafka streaming services, ETL workflows and GenAI tooling.</p>
+            <div class="hero-actions">
+                <a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+                    <i class="fas fa-file-lines"></i> View Resume
+                </a>
+                <a href="#contact" class="btn magnetic">Get in Touch</a>
+            </div>
+            <div class="social-links">
+                <a href="https://leetcode.com/u/pandeykohina/" target="_blank" rel="noopener" aria-label="LeetCode profile"><i class="fas fa-code"></i></a>
+                <a href="https://github.com/kpandey15" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/kohina-pandey15/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+                <a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" aria-label="Resume" title="Resume"><i class="fas fa-briefcase"></i></a>
+            </div>
+            <p class="hint">Press <kbd>⌘K</kbd> to jump anywhere</p>
         </div>
-        <div class="social-links">
-            <a href="https://leetcode.com/u/pandeykohina/" target="_blank" rel="noopener" aria-label="LeetCode profile"><i class="fas fa-code"></i></a>
-            <a href="https://github.com/kpandey15" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/kohina-pandey15/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
-            <a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" aria-label="Resume" title="Resume"><i class="fas fa-briefcase"></i></a>
+        <div class="globe-wrap">
+            <canvas id="globe" aria-label="Interactive 3D globe of connected services. Drag to spin." role="img"></canvas>
+            <span class="globe-caption"><i class="fas fa-hand-pointer"></i> drag to spin</span>
         </div>
+    </div>
+    <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span></span></a>
+</section>
+
+<!-- About: bento grid -->
+<section id="about" class="container">
+    <h2 class="section-title reveal" data-scramble>Know Who I Am</h2>
+    <div class="bento">
+
+        <article class="tile tile-intro spot reveal">
+            <span class="tile-label">// about</span>
+            <h3>I build backends that stay fast when the data doesn't stop.</h3>
+            <p>I am a Software Engineer based in Bengaluru, currently working at <strong>Visa</strong>. Passionate about building scalable and efficient solutions, I specialize in backend development, RESTful APIs, and ETL workflows.</p>
+            <p>My toolkit includes Java, Python, and SQL, leveraging frameworks like Spring Boot and tools like Apache Airflow, Kafka, and GraphQL to solve complex architectural problems.</p>
+        </article>
+
+        <article class="tile tile-now spot reveal">
+            <span class="tile-label">// now</span>
+            <div class="now-company"><span class="pulse-dot"></span> Visa</div>
+            <p>Software Engineer</p>
+            <span class="tile-meta">since Apr 2025 · Bengaluru</span>
+        </article>
+
+        <article class="tile tile-stat spot reveal">
+            <div class="stat-num"><span data-count="120" data-prefix="~" data-suffix="ms">~120ms</span></div>
+            <p>latency cut on real-time FX rate streams</p>
+        </article>
+
+        <article class="tile tile-stat spot reveal">
+            <div class="stat-num"><span data-count="40" data-prefix="~" data-suffix="%">~40%</span></div>
+            <p>fewer redundant DB calls with a Redis cache</p>
+        </article>
+
+        <article class="tile tile-stat spot reveal">
+            <div class="stat-num"><span id="years-exp" data-count="3" data-suffix="+ yrs">3+ yrs</span></div>
+            <p>shipping backend systems in fintech</p>
+        </article>
+
+        <article class="tile tile-skills spot reveal">
+            <span class="tile-label">// stack</span>
+            <div class="marquee" aria-label="Skills: Java, Python, SQL, Spring Boot, GraphQL, Microservices, System Design, Kafka, Airflow, Redis, Neo4j, AWS, Docker, Kubernetes">
+                <div class="marquee-track" aria-hidden="true">
+                    <span class="skill-tag">Java</span><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">Spring Boot</span><span class="skill-tag">GraphQL</span><span class="skill-tag">Microservices</span><span class="skill-tag">System Design</span>
+                    <span class="skill-tag">Java</span><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">Spring Boot</span><span class="skill-tag">GraphQL</span><span class="skill-tag">Microservices</span><span class="skill-tag">System Design</span>
+                </div>
+                <div class="marquee-track reverse" aria-hidden="true">
+                    <span class="skill-tag">Kafka</span><span class="skill-tag">Airflow</span><span class="skill-tag">Redis</span><span class="skill-tag">Neo4j</span><span class="skill-tag">AWS</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span>
+                    <span class="skill-tag">Kafka</span><span class="skill-tag">Airflow</span><span class="skill-tag">Redis</span><span class="skill-tag">Neo4j</span><span class="skill-tag">AWS</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="tile tile-loc spot reveal">
+            <span class="tile-label">// local time</span>
+            <div class="clock" id="clock">--:--</div>
+            <p><i class="fas fa-location-dot"></i> Bengaluru, India <span id="day-icon"></span></p>
+        </article>
+
+        <article class="tile tile-edu spot reveal">
+            <span class="tile-label">// education</span>
+            <h4>B.Tech, Computer Science</h4>
+            <p>KIET Group of Institutions</p>
+            <span class="tile-meta">2019 – 2023 · CGPA 8.5</span>
+        </article>
+
+        <article class="tile tile-gh spot reveal">
+            <span class="tile-label"><i class="fab fa-github"></i> GitHub contributions</span>
+            <div class="calendar">Loading GitHub data just for you...</div>
+        </article>
+
+        <article class="tile tile-lc spot reveal">
+            <span class="tile-label"><i class="fas fa-code"></i> LeetCode</span>
+            <img id="leetcode-card" src="https://leetcard.jacoblin.cool/pandeykohina?theme=dark&amp;font=Poppins&amp;ext=heatmap" alt="LeetCode stats and submission heatmap for pandeykohina" loading="lazy">
+        </article>
+
+        <a class="tile tile-resume spot reveal" href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener">
+            <span class="tile-label">// resume</span>
+            <h4>Grab my resume</h4>
+            <span class="tile-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
+        </a>
+
     </div>
 </section>
 
-<!-- About Section -->
-<section id="about" class="container reveal">
-    <h2 class="section-title">Know Who I Am</h2>
-    <div class="about-content box-panel">
-        <p>I am a Software Engineer based in Bengaluru, currently working at <strong>Visa</strong>. Passionate about building scalable and efficient solutions, I specialize in backend development, RESTful APIs, and ETL workflows.</p>
-        <p>My toolkit includes Java, Python, and SQL, leveraging frameworks like Spring Boot and tools like Apache Airflow, Kafka, and GraphQL to solve complex architectural problems.</p>
-
-        <div class="education">
-            <h3><i class="fas fa-graduation-cap highlight"></i> Education</h3>
-            <ul>
-                <li><strong>B.Tech in Computer Science</strong> — KIET Group of Institutions (2019 - 2023) | CGPA: 8.5</li>
-                <li><strong>Class XII (ICSE)</strong> — Seth MR Jaipuria School (2017 - 2019) | 89%</li>
-                <li><strong>Class X (ICSE)</strong> — Seth MR Jaipuria School (2015 - 2017) | 91.2%</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
-<!-- Experience Section -->
-<section id="experience" class="container reveal">
-    <h2 class="section-title">Experience</h2>
+<!-- Experience -->
+<section id="experience" class="container">
+    <h2 class="section-title reveal" data-scramble>Experience</h2>
     <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"><span></span></div>
 
-        <article class="timeline-item box-panel">
+        <article class="timeline-item box-panel spot reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-header">
                 <div>
                     <h3>Software Engineer</h3>
@@ -132,9 +211,11 @@
                 <li>Architected and deployed an MCP server integrated with Visa's internal cloud to streamline E2E deployments.</li>
                 <li>Built GenAI-enabled dashboards analyzing fraud and risk data into actionable insights.</li>
             </ul>
+            <div class="tech-tags"><span>Kafka</span><span>Redis</span><span>Airflow</span><span>MCP</span><span>GenAI</span></div>
         </article>
 
-        <article class="timeline-item box-panel">
+        <article class="timeline-item box-panel spot reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-header">
                 <div>
                     <h3>Software Engineer</h3>
@@ -149,127 +230,68 @@
                 <li>Developed connectors to persist structured data into Neo4j with Cypher optimizations.</li>
                 <li>Started with full-stack training in Java, Spring Boot, and Angular, delivering a secure production-ready application.</li>
             </ul>
+            <div class="tech-tags"><span>Airflow</span><span>GraphQL</span><span>Neo4j</span><span>Spring Boot</span></div>
         </article>
-
     </div>
 </section>
 
-<!-- Skills Section -->
-<section id="skills" class="container reveal">
-    <h2 class="section-title">Professional Skillset</h2>
-    <div class="skills-groups">
-        <div class="skill-group">
-            <h3>Languages</h3>
-            <div class="skills-grid">
-                <span class="skill-tag">Java</span>
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">SQL</span>
-            </div>
-        </div>
-        <div class="skill-group">
-            <h3>Backend</h3>
-            <div class="skills-grid">
-                <span class="skill-tag">Spring Boot</span>
-                <span class="skill-tag">GraphQL</span>
-                <span class="skill-tag">Microservices</span>
-                <span class="skill-tag">System Design</span>
-            </div>
-        </div>
-        <div class="skill-group">
-            <h3>Data &amp; Streaming</h3>
-            <div class="skills-grid">
-                <span class="skill-tag">Kafka</span>
-                <span class="skill-tag">Airflow</span>
-                <span class="skill-tag">Redis</span>
-                <span class="skill-tag">Neo4j</span>
-            </div>
-        </div>
-        <div class="skill-group">
-            <h3>Cloud &amp; DevOps</h3>
-            <div class="skills-grid">
-                <span class="skill-tag">AWS</span>
-                <span class="skill-tag">Docker</span>
-                <span class="skill-tag">Kubernetes</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Projects Section -->
-<section id="projects" class="container reveal">
-    <h2 class="section-title">My Projects</h2>
+<!-- Projects -->
+<section id="projects" class="container">
+    <h2 class="section-title reveal" data-scramble>My Projects</h2>
     <div class="projects-grid">
 
-        <article class="project-card box-panel">
-            <i class="fab fa-github project-icon"></i>
+        <article class="project-card box-panel spot tilt reveal">
+            <span class="project-num">01</span>
             <h3>DronaOS</h3>
             <p>Architected a multi-tenant enterprise application, implementing robust database multi-tenancy patterns for high performance and data isolation.</p>
             <div class="tech-tags"><span>Java</span><span>Multi-tenancy</span></div>
-            <a href="https://github.com/kpandey15/DronaOS" target="_blank" rel="noopener" class="btn">View on GitHub</a>
+            <a href="https://github.com/kpandey15/DronaOS" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-right"></i></a>
         </article>
 
-        <article class="project-card box-panel">
-            <i class="fab fa-github project-icon"></i>
+        <article class="project-card box-panel spot tilt reveal">
+            <span class="project-num">02</span>
             <h3>Chat Application</h3>
             <p>Real-time messaging architecture utilizing WebSockets for low-latency communication. Repository contains both server and client code.</p>
             <div class="tech-tags"><span>Java</span><span>WebSockets</span></div>
-            <a href="https://github.com/kpandey15/ChatApplication" target="_blank" rel="noopener" class="btn">View on GitHub</a>
+            <a href="https://github.com/kpandey15/ChatApplication" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-right"></i></a>
         </article>
 
-        <article class="project-card box-panel">
-            <i class="fab fa-github project-icon"></i>
+        <article class="project-card box-panel spot tilt reveal">
+            <span class="project-num">03</span>
             <h3>Taskly</h3>
             <p>A comprehensive task management application designed for productivity. Includes a secure backend and responsive client interface.</p>
             <div class="tech-tags"><span>Full-stack</span></div>
-            <a href="https://github.com/kpandey15/Taskly" target="_blank" rel="noopener" class="btn">View on GitHub</a>
+            <a href="https://github.com/kpandey15/Taskly" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-right"></i></a>
         </article>
 
-        <article class="project-card box-panel">
-            <i class="fab fa-github project-icon"></i>
+        <article class="project-card box-panel spot tilt reveal">
+            <span class="project-num">04</span>
             <h3>Football Analysis</h3>
             <p>Data analysis and visualizations for football match statistics. Includes Python scripts, Jupyter notebooks, and data processing pipelines.</p>
             <div class="tech-tags"><span>Python</span><span>Jupyter</span></div>
-            <a href="https://github.com/kpandey15/Football-Analysis" target="_blank" rel="noopener" class="btn">View on GitHub</a>
+            <a href="https://github.com/kpandey15/Football-Analysis" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-right"></i></a>
         </article>
 
     </div>
 </section>
 
-<!-- Activity Section -->
-<section id="activity" class="container reveal">
-    <h2 class="section-title">Days I Code</h2>
-
-    <div class="box-panel activity-panel">
-        <h3 class="activity-title"><span class="highlight">&lt;/&gt;</span> LeetCode Activity</h3>
-        <div class="activity-body">
-            <img id="leetcode-card" src="https://leetcard.jacoblin.cool/pandeykohina?theme=dark&amp;font=Poppins&amp;ext=heatmap" alt="LeetCode stats and submission heatmap for pandeykohina" loading="lazy">
-        </div>
-    </div>
-
-    <div class="box-panel activity-panel">
-        <h3 class="activity-title"><i class="fab fa-github highlight"></i> GitHub Contributions</h3>
-        <div class="calendar">Loading GitHub data just for you...</div>
-    </div>
-</section>
-
-<!-- Contact Section -->
-<section id="contact" class="container reveal">
-    <h2 class="section-title">Let's Connect</h2>
-    <div class="box-panel contact-panel">
+<!-- Contact -->
+<section id="contact" class="container">
+    <div class="contact-panel box-panel spot reveal">
+        <span class="tile-label">// contact</span>
+        <h2 class="contact-title" data-scramble>Let's build something.</h2>
         <p>I'm always happy to talk about backend engineering, distributed systems, or new opportunities. The quickest way to reach me is LinkedIn or Instagram.</p>
         <div class="hero-actions">
-            <a href="https://www.linkedin.com/in/kohina-pandey15/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <a href="https://www.instagram.com/kohina.pandey" target="_blank" rel="noopener" class="btn"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="https://www.linkedin.com/in/kohina-pandey15/" target="_blank" rel="noopener" class="btn btn-primary magnetic"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://www.instagram.com/kohina.pandey" target="_blank" rel="noopener" class="btn magnetic"><i class="fab fa-instagram"></i> Instagram</a>
         </div>
     </div>
 </section>
 
-<!-- Quote Section -->
+<!-- Quote -->
 <section class="container quote-section">
-    <div class="quote-box">
-        <p class="quote-text">"Make it work, make it right, make it fast."</p>
-        <p class="quote-author">— Kent Beck</p>
-    </div>
+    <p class="quote-text">"Make it work, make it right, make it fast."</p>
+    <p class="quote-author">— Kent Beck</p>
 </section>
 </main>
 
@@ -281,6 +303,22 @@
     </div>
     <p>© <span id="year"></span> <strong>Kohina Pandey</strong></p>
 </footer>
+
+<!-- Command palette -->
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+    <div class="cmdk-backdrop" data-close></div>
+    <div class="cmdk-panel">
+        <div class="cmdk-search">
+            <i class="fas fa-magnifying-glass"></i>
+            <input id="cmdk-input" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-controls="cmdk-list">
+            <kbd>esc</kbd>
+        </div>
+        <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+        <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span></div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </body>
 </html>
