@@ -1,61 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- GitHub Calendar Library -->
-    <script src="https://unpkg.com/github-calendar@latest/dist/github-calendar.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/github-calendar@latest/dist/github-calendar-responsive.css" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kohina Pandey | DevFolio</title>
+    <title>Kohina Pandey | Backend Software Engineer</title>
+    <meta name="description" content="Kohina Pandey is a backend software engineer at Visa in Bengaluru, building Kafka streaming services, ETL workflows and GenAI tooling with Java, Python and Spring Boot.">
+
+    <!-- Social sharing preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kohina Pandey | Backend Software Engineer">
+    <meta property="og:description" content="Backend engineer at Visa building real-time streaming services, ETL workflows and GenAI tooling.">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <script>document.documentElement.classList.add("js");</script>
 
     <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GitHub Calendar (pinned version) -->
+    <link rel="stylesheet" href="https://unpkg.com/github-calendar@2.3.4/dist/github-calendar-responsive.css">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- tsParticles Library -->
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles-engine"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles-basic"></script>
+    <!-- Scripts (pinned, deferred so they don't block the first paint) -->
+    <script defer src="https://unpkg.com/github-calendar@2.3.4/dist/github-calendar.min.js"></script>
+    <script defer src="script.js"></script>
 </head>
 <body>
 
-<!-- Particle Background Container -->
-<div id="tsparticles"></div>
+<!-- Animated "data pipeline" background -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <!-- Navigation -->
 <header>
-    <nav>
-        <div class="logo">&lt; Kohina /&gt;</div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
+    <nav aria-label="Main">
+        <a href="#home" class="logo">&lt; Kohina /&gt;</a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" class="nav-resume">Resume</a></li>
         </ul>
     </nav>
 </header>
 
+<main>
 <!-- Hero Section -->
 <section id="home" class="hero">
     <div class="hero-content">
         <h1>Hello, I am <span class="highlight">Kohina Pandey</span></h1>
-        <h2>I'm a <span id="typing-text"></span><span class="cursor">|</span></h2>
-        <p>Building scalable systems and optimizing backend architectures.</p>
+        <p class="hero-role" aria-label="Backend Developer, Software Engineer, Problem Solver">
+            I'm a <span id="typing-text" aria-hidden="true"></span><span class="cursor" aria-hidden="true">|</span>
+        </p>
+        <p class="hero-tagline">Backend engineer at <strong>Visa</strong> building real-time Kafka streaming services, ETL workflows and GenAI tooling.</p>
+        <div class="hero-actions">
+            <a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary">
+                <i class="fas fa-file-lines"></i> View Resume
+            </a>
+            <a href="#contact" class="btn">Get in Touch</a>
+        </div>
         <div class="social-links">
-            <!-- Added LeetCode -->
-            <a href="https://leetcode.com/u/pandeykohina/" target="_blank" title="LeetCode"><i class="fas fa-code"></i></a>
-            <a href="https://github.com/kpandey15" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/kohina-pandey15/"><i class="fab fa-linkedin"></i></a>
-            <a href="mailto:pandeykohina@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="https://leetcode.com/u/pandeykohina/" target="_blank" rel="noopener" aria-label="LeetCode profile"><i class="fas fa-code"></i></a>
+            <a href="https://github.com/kpandey15" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/kohina-pandey15/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+            <a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" aria-label="Resume" title="Resume"><i class="fas fa-briefcase"></i></a>
         </div>
     </div>
 </section>
 
 <!-- About Section -->
-<section id="about" class="container">
+<section id="about" class="container reveal">
     <h2 class="section-title">Know Who I Am</h2>
     <div class="about-content box-panel">
         <p>I am a Software Engineer based in Bengaluru, currently working at <strong>Visa</strong>. Passionate about building scalable and efficient solutions, I specialize in backend development, RESTful APIs, and ETL workflows.</p>
@@ -73,14 +99,16 @@
 </section>
 
 <!-- Experience Section -->
-<section id="experience" class="container">
+<section id="experience" class="container reveal">
     <h2 class="section-title">Experience</h2>
     <div class="timeline">
 
         <article class="timeline-item box-panel">
             <div class="timeline-header">
-                <h3>Software Engineer</h3>
-                <span class="company">Visa</span>
+                <div>
+                    <h3>Software Engineer</h3>
+                    <span class="company">Visa</span>
+                </div>
                 <span class="date">Apr 2025 — Present</span>
             </div>
             <ul>
@@ -93,26 +121,18 @@
 
         <article class="timeline-item box-panel">
             <div class="timeline-header">
-                <h3>Software Engineer (Contractor via Accolite)</h3>
-                <span class="company">Morgan Stanley</span>
-                <span class="date">Mar 2024 — Apr 2025</span>
+                <div>
+                    <h3>Software Engineer</h3>
+                    <span class="company">Morgan Stanley <span class="company-note">(via Accolite)</span></span>
+                </div>
+                <span class="date">Nov 2023 — Apr 2025</span>
             </div>
             <ul>
                 <li>Designed a reusable streaming JSON API for memory-efficient incremental transfers.</li>
                 <li>Led scalable ETL workflow design using Airflow, reducing processing time by over one-third.</li>
                 <li>Built a GraphQL layer to enable precise data fetching and cut network overhead.</li>
                 <li>Developed connectors to persist structured data into Neo4j with Cypher optimizations.</li>
-            </ul>
-        </article>
-
-        <article class="timeline-item box-panel">
-            <div class="timeline-header">
-                <h3>Software Engineer</h3>
-                <span class="company">Accolite</span>
-                <span class="date">Nov 2023 — Mar 2024</span>
-            </div>
-            <ul>
-                <li>Completed full-stack training in Java, Spring Boot, and Angular, delivering a secure production-ready application.</li>
+                <li>Started with full-stack training in Java, Spring Boot, and Angular, delivering a secure production-ready application.</li>
             </ul>
         </article>
 
@@ -120,28 +140,48 @@
 </section>
 
 <!-- Skills Section -->
-<section id="skills" class="container">
+<section id="skills" class="container reveal">
     <h2 class="section-title">Professional Skillset</h2>
-    <div class="skills-grid">
-        <span class="skill-tag">Java</span>
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">SQL</span>
-        <span class="skill-tag">Spring Boot</span>
-        <span class="skill-tag">Kafka</span>
-        <span class="skill-tag">Redis</span>
-        <span class="skill-tag">Airflow</span>
-        <span class="skill-tag">GraphQL</span>
-        <span class="skill-tag">Microservices</span>
-        <span class="skill-tag">System Design</span>
-        <span class="skill-tag">AWS</span>
-        <span class="skill-tag">Docker</span>
-        <span class="skill-tag">Kubernetes</span>
-        <span class="skill-tag">Neo4j</span>
+    <div class="skills-groups">
+        <div class="skill-group">
+            <h3>Languages</h3>
+            <div class="skills-grid">
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">SQL</span>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3>Backend</h3>
+            <div class="skills-grid">
+                <span class="skill-tag">Spring Boot</span>
+                <span class="skill-tag">GraphQL</span>
+                <span class="skill-tag">Microservices</span>
+                <span class="skill-tag">System Design</span>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3>Data &amp; Streaming</h3>
+            <div class="skills-grid">
+                <span class="skill-tag">Kafka</span>
+                <span class="skill-tag">Airflow</span>
+                <span class="skill-tag">Redis</span>
+                <span class="skill-tag">Neo4j</span>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3>Cloud &amp; DevOps</h3>
+            <div class="skills-grid">
+                <span class="skill-tag">AWS</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Kubernetes</span>
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- Projects Section -->
-<section id="projects" class="container">
+<section id="projects" class="container reveal">
     <h2 class="section-title">My Projects</h2>
     <div class="projects-grid">
 
@@ -149,68 +189,83 @@
             <i class="fab fa-github project-icon"></i>
             <h3>DronaOS</h3>
             <p>Architected a multi-tenant enterprise application, implementing robust database multi-tenancy patterns for high performance and data isolation.</p>
-            <a href="https://github.com/kpandey15/DronaOS" target="_blank" class="btn">View on GitHub</a>
-        </article>
-
-        <article class="project-card box-panel">
-            <i class="fab fa-github project-icon"></i>
-            <h3>Taskly</h3>
-            <p>A comprehensive task management application designed for productivity. Includes a secure backend and responsive client interface.</p>
-            <a href="https://github.com/kpandey15/Taskly" target="_blank" class="btn">View on GitHub</a>
+            <div class="tech-tags"><span>Java</span><span>Multi-tenancy</span></div>
+            <a href="https://github.com/kpandey15/DronaOS" target="_blank" rel="noopener" class="btn">View on GitHub</a>
         </article>
 
         <article class="project-card box-panel">
             <i class="fab fa-github project-icon"></i>
             <h3>Chat Application</h3>
             <p>Real-time messaging architecture utilizing WebSockets for low-latency communication. Repository contains both server and client code.</p>
-            <a href="https://github.com/kpandey15/ChatApplication" target="_blank" class="btn">View on GitHub</a>
+            <div class="tech-tags"><span>Java</span><span>WebSockets</span></div>
+            <a href="https://github.com/kpandey15/ChatApplication" target="_blank" rel="noopener" class="btn">View on GitHub</a>
+        </article>
+
+        <article class="project-card box-panel">
+            <i class="fab fa-github project-icon"></i>
+            <h3>Taskly</h3>
+            <p>A comprehensive task management application designed for productivity. Includes a secure backend and responsive client interface.</p>
+            <div class="tech-tags"><span>Full-stack</span></div>
+            <a href="https://github.com/kpandey15/Taskly" target="_blank" rel="noopener" class="btn">View on GitHub</a>
         </article>
 
         <article class="project-card box-panel">
             <i class="fab fa-github project-icon"></i>
             <h3>Football Analysis</h3>
             <p>Data analysis and visualizations for football match statistics. Includes Python scripts, Jupyter notebooks, and data processing pipelines.</p>
-            <a href="https://github.com/kpandey15/football-analysis" target="_blank" class="btn">View on GitHub</a>
+            <div class="tech-tags"><span>Python</span><span>Jupyter</span></div>
+            <a href="https://github.com/kpandey15/Football-Analysis" target="_blank" rel="noopener" class="btn">View on GitHub</a>
         </article>
 
     </div>
 </section>
+
 <!-- Activity Section -->
-<section id="activity" class="container">
+<section id="activity" class="container reveal">
     <h2 class="section-title">Days I Code</h2>
 
-    <!-- LeetCode Panel -->
-    <div class="box-panel" style="padding: 30px 20px;">
-        <h3 style="text-align: center; margin-bottom: 25px; color: var(--text-main); font-weight: 600; font-size: 1.4rem;">
-            <span style="color: var(--accent-purple); font-weight: bold;">&lt;/&gt;</span> LeetCode Activity
-        </h3>
-        <div style="text-align: center; overflow-x: auto;">
-            <img src="https://leetcard.jacoblin.cool/pandeykohina?theme=dark&font=Poppins&ext=heatmap" alt="LeetCode Stats" style="max-width: 100%; border-radius: 8px;">
+    <div class="box-panel activity-panel">
+        <h3 class="activity-title"><span class="highlight">&lt;/&gt;</span> LeetCode Activity</h3>
+        <div class="activity-body">
+            <img src="https://leetcard.jacoblin.cool/pandeykohina?theme=dark&amp;font=Poppins&amp;ext=heatmap" alt="LeetCode stats and submission heatmap for pandeykohina" loading="lazy">
         </div>
     </div>
-    <!-- GitHub Panel -->
-    <div class="box-panel" style="padding: 30px 20px; margin-bottom: 40px;">
-        <h3 style="text-align: center; margin-bottom: 25px; color: var(--text-main); font-weight: 600; font-size: 1.4rem;">
-            <i class="fab fa-github" style="color: var(--accent-purple);"></i> GitHub Contributions
-        </h3>
-        <div class="calendar">
-            Loading GitHub data just for you...
+
+    <div class="box-panel activity-panel">
+        <h3 class="activity-title"><i class="fab fa-github highlight"></i> GitHub Contributions</h3>
+        <div class="calendar">Loading GitHub data just for you...</div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="container reveal">
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="box-panel contact-panel">
+        <p>I'm always happy to talk about backend engineering, distributed systems, or new opportunities. The quickest way to reach me is LinkedIn or Instagram.</p>
+        <div class="hero-actions">
+            <a href="https://www.linkedin.com/in/kohina-pandey15/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://www.instagram.com/kohina.pandey" target="_blank" rel="noopener" class="btn"><i class="fab fa-instagram"></i> Instagram</a>
         </div>
     </div>
 </section>
 
 <!-- Quote Section -->
-<section class="container" style="margin-top: 40px; margin-bottom: 40px; text-align: center;">
+<section class="container quote-section">
     <div class="quote-box">
-        <h3 class="quote-text">"Make it work, make it right, make it fast."</h3>
+        <p class="quote-text">"Make it work, make it right, make it fast."</p>
         <p class="quote-author">— Kent Beck</p>
     </div>
 </section>
+</main>
 
 <footer>
-    <p>Developed by <strong>Kohina Pandey</strong></p>
+    <div class="social-links footer-links">
+        <a href="https://github.com/kpandey15" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/kohina-pandey15/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+        <a href="https://drive.google.com/file/d/1vB4bHTF0yao6W4Pb7IQMsoJ3BMEOUZHr/view?usp=sharing" target="_blank" rel="noopener" aria-label="Resume" title="Resume"><i class="fas fa-briefcase"></i></a>
+    </div>
+    <p>© <span id="year"></span> <strong>Kohina Pandey</strong></p>
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
